@@ -6,4 +6,10 @@ import { Component } from '@angular/core';
   styleUrl: './welcome-overlay.component.scss',
   templateUrl: './welcome-overlay.component.html',
 })
-export class WelcomeOverlayComponent {}
+export class WelcomeOverlayComponent {
+  private isOverlayOpen = true;
+
+  private closeOverlay = () => {
+    this.isOverlayOpen = false;
+  };
+}
