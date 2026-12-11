@@ -137,9 +137,6 @@ export class GlyphCanvasComponent implements AfterViewInit, OnDestroy, OnChanges
   mouseInside = false;
   private mouseIdleTimer: ReturnType<typeof setTimeout> | undefined;
 
-  // is needed for the animated tutorial with driver.js
-  tutorialActive = false;
-
   // Overlay controls
   canvasActivated = false;
   timestamps: string[] = [];

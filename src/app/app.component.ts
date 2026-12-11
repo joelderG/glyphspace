@@ -7,7 +7,13 @@ import { MenuBarComponent } from './menubar/menubar.component';
 import { ToastComponent } from './shared/components/toast/toast.component';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { WelcomeOverlayComponent } from './welcome-overlay/welcome-overlay.component';
-import { driver } from 'driver.js';
+
+import { driverObj } from '../assets/guided-tutorial/overview-tutorial';
+
+// TS2882: Cannot find module or type declarations for side effect import of 'driver.js/dist/driver.css'
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment -- I don't know why the import of driver.css throws TS2882
+// @ts-expect-error
+import 'driver.js/dist/driver.css'; // we need the driver.css script so the popup next to the highlighted components is getting rendered properly
 
 interface GlyphCanvasItem {
   id: number;
@@ -134,49 +140,6 @@ export class AppComponent implements OnInit {
   }
 
   startGuidedTutorial() {
-    const driverObj = driver({
-      showProgress: true,
-      onDestroyStarted: () => {
-        this.glyphCanvas.tutorialActive = false;
-        driverObj.destroy();
-      },
-      steps: [
-        {
-          element: '[data-tour="data-menu"]',
-          popover: {
-            title: 'Schritt 1: Datensatz auswählen',
-            description: 'Über dieses Menü kann zwischen Datensätzen gewechselt werden.',
-            side: 'bottom',
-          },
-        },
-        {
-          element: '[data-tour="glyph-type"]',
-          popover: {
-            title: 'Schritt 2: Glyph-Typ wechseln',
-            description: 'Hier kann die Darstellungsform der Glyphen geändert werden.',
-            side: 'left',
-          },
-        },
-        {
-          element: '[data-tour="legend"]',
-          popover: {
-            title: 'Schritt 3: Legende verstehen',
-            description: 'Die Legende zeigt, welche Datenattribute über Farben und Formen dargestellt werden.',
-            side: 'left',
-          },
-        },
-        {
-          element: '[data-tour="legend"]',
-          popover: {
-            title: 'Schritt 4: Filter nutzen',
-            description: 'Nutze die Filter, um bestimmte Datenbereiche gezielt hervorzuheben.',
-            side: 'left',
-          },
-        },
-      ],
-    });
-
-    this.glyphCanvas.tutorialActive = true;
     driverObj.drive();
   }
 }
