@@ -8,12 +8,12 @@ import { ToastComponent } from './shared/components/toast/toast.component';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { WelcomeOverlayComponent } from './welcome-overlay/welcome-overlay.component';
 
-import { driverObj } from '../assets/guided-tutorial/overview-tutorial';
-
 // TS2882: Cannot find module or type declarations for side effect import of 'driver.js/dist/driver.css'
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment -- I don't know why the import of driver.css throws TS2882
 // @ts-expect-error
 import 'driver.js/dist/driver.css'; // we need the driver.css script so the popup next to the highlighted components is getting rendered properly
+import { driverOverviewTutorial } from '../assets/guided-tutorial/overview-tutorial';
+import { driverDetailedTutorial } from '../assets/guided-tutorial/detailed-tutorial';
 
 interface GlyphCanvasItem {
   id: number;
@@ -143,6 +143,7 @@ export class AppComponent implements OnInit {
 
   startGuidedTutorial() {
     this.isTutorialActive = true;
-    driverObj.drive();
+    driverOverviewTutorial.drive();
+    // driverDetailedTutorial.drive(); // just to check different driver.js options
   }
 }
