@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, HostListener, OnInit, ChangeDetectionStrategy, ViewChild } from '@angular/core';
 import { ConfigService } from './services/config.service';
 import { GlyphCanvasComponent } from './canvas/glyph-canvas.component';
 import { DataLoaderService } from './services/data-loader.service';
@@ -7,6 +7,7 @@ import { MenuBarComponent } from './menubar/menubar.component';
 import { ToastComponent } from './shared/components/toast/toast.component';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { WelcomeOverlayComponent } from './welcome-overlay/welcome-overlay.component';
+import { driver } from 'driver.js';
 
 interface GlyphCanvasItem {
   id: number;
@@ -23,6 +24,7 @@ interface GlyphCanvasItem {
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements OnInit {
+  @ViewChild(GlyphCanvasComponent) glyphCanvas!: GlyphCanvasComponent;
   title = 'Glyphboard Royale';
 
   grid: GlyphCanvasItem[] = [];
@@ -129,5 +131,52 @@ export class AppComponent implements OnInit {
     } else if (event.key === '-') {
       this.removeCanvas();
     }
+  }
+
+  startGuidedTutorial() {
+    const driverObj = driver({
+      showProgress: true,
+      onDestroyStarted: () => {
+        this.glyphCanvas.tutorialActive = false;
+        driverObj.destroy();
+      },
+      steps: [
+        {
+          element: '[data-tour="data-menu"]',
+          popover: {
+            title: 'Schritt 1: Datensatz auswählen',
+            description: 'Über dieses Menü kann zwischen Datensätzen gewechselt werden.',
+            side: 'bottom',
+          },
+        },
+        {
+          element: '[data-tour="glyph-type"]',
+          popover: {
+            title: 'Schritt 2: Glyph-Typ wechseln',
+            description: 'Hier kann die Darstellungsform der Glyphen geändert werden.',
+            side: 'left',
+          },
+        },
+        {
+          element: '[data-tour="legend"]',
+          popover: {
+            title: 'Schritt 3: Legende verstehen',
+            description: 'Die Legende zeigt, welche Datenattribute über Farben und Formen dargestellt werden.',
+            side: 'left',
+          },
+        },
+        {
+          element: '[data-tour="legend"]',
+          popover: {
+            title: 'Schritt 4: Filter nutzen',
+            description: 'Nutze die Filter, um bestimmte Datenbereiche gezielt hervorzuheben.',
+            side: 'left',
+          },
+        },
+      ],
+    });
+
+    this.glyphCanvas.tutorialActive = true;
+    driverObj.drive();
   }
 }

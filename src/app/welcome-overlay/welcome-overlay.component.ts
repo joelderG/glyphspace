@@ -1,4 +1,4 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, ElementRef, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, ElementRef, output, viewChild } from '@angular/core';
 
 /**
  * The welcome dialog shown on start. It uses the same native `<dialog>` and styling as the About
@@ -12,6 +12,9 @@ import { afterNextRender, ChangeDetectionStrategy, Component, ElementRef, viewCh
 })
 export class WelcomeOverlayComponent {
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+
+  /** Emitted when the user asks for the guided tutorial; the parent (`AppComponent`) runs it. */
+  readonly startTutorial = output<void>();
 
   constructor() {
     afterNextRender(() => this.open());
@@ -29,5 +32,11 @@ export class WelcomeOverlayComponent {
   /** A click on the backdrop reaches the dialog element itself; the content fills the dialog's box. */
   onDialogClick(event: MouseEvent): void {
     if (event.target === this.dialog().nativeElement) this.close();
+  }
+
+  /** Close the dialog first, so the tutorial's popovers are not covered by the modal. */
+  startGuidedTutorial(): void {
+    this.close();
+    this.startTutorial.emit();
   }
 }
