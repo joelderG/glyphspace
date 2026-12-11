@@ -1,0 +1,13 @@
+.welcome-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 500;
+
+  background-color: #fff;
+
+  border: 1px solid grey;
+  width: 33vw;
+  height: 25vw;
+}

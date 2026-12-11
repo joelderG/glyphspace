@@ -6,6 +6,7 @@ import { checkTextInput } from './shared/helpers/angular-helper';
 import { MenuBarComponent } from './menubar/menubar.component';
 import { ToastComponent } from './shared/components/toast/toast.component';
 import { SidebarComponent } from './sidebar/sidebar.component';
+import { WelcomeOverlayComponent } from './welcome-overlay/welcome-overlay.component';
 
 interface GlyphCanvasItem {
   id: number;
@@ -16,7 +17,7 @@ interface GlyphCanvasItem {
 @Component({
   standalone: true,
   selector: 'app-root',
-  imports: [GlyphCanvasComponent, MenuBarComponent, ToastComponent, SidebarComponent],
+  imports: [GlyphCanvasComponent, MenuBarComponent, ToastComponent, SidebarComponent, WelcomeOverlayComponent],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss',
