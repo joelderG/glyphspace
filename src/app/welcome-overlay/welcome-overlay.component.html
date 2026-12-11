@@ -6,15 +6,17 @@
       <button type="button" class="close-btn" (click)="close()" aria-label="Close">
         <span class="material-icons" aria-hidden="true">close</span>
       </button>
-
-      <button
-        type="button"
-        class="start-tutorial-btn"
-        (click)="startGuidedTutorial()"
-        aria-label="Start Guided Tutorial"
-      >
-        <span class="material-icons" aria-hidden="true">play_arrow</span>
-      </button>
     </div>
+
+    <p class="welcome-intro">
+      GlyphSpace lets you explore datasets as glyphs arranged by dimensionality reductions. Pick a dataset, switch
+      projections, and inspect individual points right in your browser.
+    </p>
+    <p class="welcome-intro">New here? Take the quick UI overview for a short tour of the main controls.</p>
+
+    <button type="button" class="start-tutorial-btn" (click)="startGuidedTutorial()">
+      <span class="material-icons" aria-hidden="true">play_arrow</span>
+      Start the quick UI Overview
+    </button>
   </div>
 </dialog>
