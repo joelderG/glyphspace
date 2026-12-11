@@ -29,6 +29,7 @@
     "@angular/platform-browser": "^22.2.5",
     "@saehrimnir/druidjs": "^0.9.0",
     "d3": "^7.9.2",
+    "driver.js": "^1.14.0",
     "material-icons": "^1.13.14",
     "pyodide": "314.0.7",
     "rxjs": "~7.8.2",
