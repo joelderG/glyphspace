@@ -1,21 +1,11 @@
-@if (isOverlayOpen) {
-  <div class="darken-background">
-    <div class="welcome-overlay">
-      <div class="welcome-overlay__header">
-        <p class="welcome-overlay__title">welcome-overlay works!</p>
-
-        <button
-          type="button"
-          class="action-btn"
-          (click)="closeOverlay()"
-          title="Close Welcome Overlay"
-          aria-label="Close Welcome Overlay"
-        >
-          <span class="material-icons" aria-hidden="true">close</span>
-        </button>
-      </div>
-
-      <div class="welcome-overlay__content"></div>
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- backdrop click only; Esc closes the dialog natively -->
+<dialog #dialog class="welcome-dialog" aria-labelledby="welcome-title" (click)="onDialogClick($event)">
+  <div class="welcome-content">
+    <div class="welcome-header">
+      <h2 id="welcome-title">Welcome to GlyphSpace</h2>
+      <button type="button" class="close-btn" (click)="close()" aria-label="Close">
+        <span class="material-icons" aria-hidden="true">close</span>
+      </button>
     </div>
   </div>
-}
+</dialog>
