@@ -40,6 +40,8 @@ export class AppComponent implements OnInit {
   maximizedId: number | null = null;
   readonly minCellSize = 150; // px — change as needed
 
+  isTutorialActive = false;
+
   constructor(
     private config: ConfigService,
     private dataLoader: DataLoaderService
@@ -140,6 +142,7 @@ export class AppComponent implements OnInit {
   }
 
   startGuidedTutorial() {
+    this.isTutorialActive = true;
     driverObj.drive();
   }
 }

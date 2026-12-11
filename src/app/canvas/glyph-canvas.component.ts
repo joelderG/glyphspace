@@ -99,6 +99,7 @@ export class GlyphCanvasComponent implements AfterViewInit, OnDestroy, OnChanges
   @Input() totalCells = 0;
   @Input() maximized = false;
   @Output() toggleMaximize = new EventEmitter<void>();
+  @Input() isTutorialActive = false;
   private glyphData: GlyphObject[] = [];
   /** The items of glyphData, for membership tests. */
   private glyphSet = new Set<GlyphObject>();

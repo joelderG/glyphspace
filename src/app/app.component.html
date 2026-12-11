@@ -17,6 +17,7 @@
         [id]="cell.id"
         [totalCells]="grid.length"
         [maximized]="maximizedId === cell.id"
+        [isTutorialActive]="this.isTutorialActive"
         (toggleMaximize)="toggleMaximize(cell.id)"
       >
       </glyph-canvas>
