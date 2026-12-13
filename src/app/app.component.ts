@@ -141,9 +141,13 @@ export class AppComponent implements OnInit {
     }
   }
 
-  startGuidedTutorial() {
+  startOverviewTutorial() {
     this.isTutorialActive = true;
     driverOverviewTutorial.drive();
-    // driverDetailedTutorial.drive(); // just to check different driver.js options
+  }
+
+  startDetailedTutorial() {
+    this.isTutorialActive = true;
+    driverDetailedTutorial.drive(); // just to check different driver.js options
   }
 }

@@ -14,7 +14,8 @@ export class WelcomeOverlayComponent {
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
   /** Emitted when the user asks for the guided tutorial; the parent (`AppComponent`) runs it. */
-  readonly startTutorial = output<void>();
+  readonly overviewTutorial = output<void>();
+  readonly detailedTutorial = output<void>();
 
   constructor() {
     afterNextRender(() => this.open());
@@ -34,9 +35,21 @@ export class WelcomeOverlayComponent {
     if (event.target === this.dialog().nativeElement) this.close();
   }
 
-  /** Close the dialog first, so the tutorial's popovers are not covered by the modal. */
-  startGuidedTutorial(): void {
+  /**
+   * Closes the welcome overlay dialog first, so the tutorial's popover are not covered by the modal.
+   * Starts the overview Tutorial.
+   * */
+  startOverviewTutorial(): void {
     this.close();
-    this.startTutorial.emit();
+    this.overviewTutorial.emit();
+  }
+
+  /**
+   * Closes the welcome overlay dialog first, so the tutorial's popover are not covered by the modal.
+   * Starts the detailed Tutorial.
+   * */
+  startDetailedTutorial(): void {
+    this.close();
+    this.detailedTutorial.emit();
   }
 }
