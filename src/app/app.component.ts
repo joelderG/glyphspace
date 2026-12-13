@@ -142,12 +142,12 @@ export class AppComponent implements OnInit {
   }
 
   startOverviewTutorial() {
-    this.isTutorialActive = true;
-    driverOverviewTutorial.drive();
+    this.isTutorialActive = true; // is needed to turn the app-navigation controls to always on
+    driverOverviewTutorial.drive(); // starts the driver.js Tour
   }
 
   startDetailedTutorial() {
-    this.isTutorialActive = true;
-    driverDetailedTutorial.drive(); // just to check different driver.js options
+    this.isTutorialActive = true; // is needed to turn the app-navigation controls to always on
+    driverDetailedTutorial.drive(); // starts the driver.js Tour
   }
 }

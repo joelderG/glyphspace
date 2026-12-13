@@ -56,6 +56,14 @@
   color: v.$gray-700;
 }
 
+.button-wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+// BUTTON STYLING
+
 .start-tutorial-btn {
   display: inline-flex;
   align-items: center;
